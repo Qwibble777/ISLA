@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "I.S.L.A",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
@@ -12,9 +12,9 @@
   "navigation": {
     "pages": [
       {
-        "group": "Getting Started",
+        "group": "Info",
         "pages": [
-          "index",
+          "i.s.l.a",
           "quickstart"
         ]
       }
