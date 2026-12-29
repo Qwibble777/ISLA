@@ -15,8 +15,8 @@
         "group": "Home",
         "pages": [
           "index",
-          "quickstart",
-          "refreshboard"
+          "discord",
+          "rankings"
         ]
       }
     ],
