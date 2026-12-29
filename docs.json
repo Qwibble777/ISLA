@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "maple",
   "version": 2,
   "name": "I.S.L.A",
   "colors": {
@@ -12,9 +12,9 @@
   "navigation": {
     "pages": [
       {
-        "group": "Info",
+        "group": "Home",
         "pages": [
-          "i.s.l.a",
+          "index",
           "quickstart"
         ]
       }
