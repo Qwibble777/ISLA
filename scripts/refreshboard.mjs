@@ -1,37 +1,26 @@
 import { writeFile } from "node:fs/promises";
 
-// Replace with your scores API
-const API_URL = "https://example.com/api/leaderboard";
+// Published Google Sheet (CSV). Column A = team name, column B = points.
+const SHEET_URL =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxqztSOZz5f9D6sKM16N6XFdV9iIM_HSy-4RuxonNwYRL_NQJteE9FOMXOBDhFlbkvFOKCHZCcayfN/pub?gid=0&single=true&output=csv";
 
-// TEST MODE: while API_URL is still the example, skip the API and use only the teams below.
-const TEST_MODE = API_URL.includes("example.com");
+const res = await fetch(SHEET_URL);
+if (!res.ok) throw new Error(`Could not read the sheet: ${res.status}`);
 
-let data = [];
-if (!TEST_MODE) {
-  const res = await fetch(API_URL, {
-    headers: { Authorization: `Bearer ${process.env.LEADERBOARD_API_KEY}` },
-  });
-  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-  data = await res.json();
-}
+const csv = await res.text();
 
-// Add custom Life Series scores
-const customScores = [
-  { name: "Z-life", points: 0 },
-  { name: "Silly Life", points: 1 },
-  { name: "Test Team", points: 50 }, // Delete this line when you're done testing
-];
-
-// Combine API scores with custom scores
-const scores = [
-  ...data.map((p) => ({ name: p.name, points: p.points })),
-  ...customScores,
-].sort((a, b) => b.points - a.points);
+// Turn each row into { name, points }. Skips the header row and blank rows.
+const scores = csv
+  .split(/\r?\n/)
+  .map((line) => line.split(",").map((cell) => cell.replace(/^"|"$/g, "").trim()))
+  .filter(([name, points]) => name && points !== undefined && !isNaN(Number(points)) && points !== "")
+  .map(([name, points]) => ({ name, points: Number(points) }))
+  .sort((a, b) => b.points - a.points);
 
 await writeFile(
   "snippets/leaderboard.mdx",
   `export const scores = ${JSON.stringify(scores, null, 2)};\n`
 );
 
-console.log(TEST_MODE ? "Test mode: no API called." : "Scores fetched from API.");
+console.log(`Loaded ${scores.length} teams from the sheet:`);
 console.log(scores);
