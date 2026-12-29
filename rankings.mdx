@@ -5,13 +5,13 @@ description: "What Team Is Currently Winning?"
 
 import { scores } from "/snippets/leaderboard.mdx";
 
-The leaderboard refreshes idk i haven't coded that yet..
+## Please Note: The Scoring Process is manual so it takes time to update the Rankings~!
 
 <Leaderboard scores={scores} />
 
 export const Leaderboard = ({ scores = [] }) => {
   const sorted = [...scores].sort((a, b) => b.points - a.points);
-  const medals = ["🥇", "🥈", "🥉"];
+  const medals = ["💚", "💛", "❤️"];
 
   if (sorted.length === 0) {
     return (
@@ -34,7 +34,7 @@ export const Leaderboard = ({ scores = [] }) => {
         <tbody>
           {sorted.map((row, i) => (
             <tr key={row.name} className="border-t border-gray-200 dark:border-gray-800">
-              <td className="px-4 py-2">{medals[i] || i + 1}</td>
+              <td className="px-4 py-2">{i < medals.length ? medals[i] : `🩶 ${i + 1}`}</td>
               <td className="px-4 py-2 font-medium">{row.name}</td>
               <td className="px-4 py-2 text-right">{row.points}</td>
             </tr>
